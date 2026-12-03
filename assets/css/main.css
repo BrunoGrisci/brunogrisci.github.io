@@ -3348,12 +3348,19 @@ input, select, textarea {
 details>summary span.icon {
   width: 24px;
   height: 24px;
-  transition: all 0.3s;
   margin-left: auto;
 }
 
-details[open] summary span.icon {
-  transform: rotate(180deg);
+/* Swap the glyph instead of rotating it: Firefox with GPU rendering
+   can fail to draw a rotated color emoji, leaving it invisible. */
+details>summary span.icon::before {
+  content: "\2B07\FE0F"; /* ⬇️ */
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+details[open]>summary span.icon::before {
+  content: "\2B06\FE0F"; /* ⬆️ */
 }
 
 summary {
