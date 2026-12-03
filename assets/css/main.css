@@ -3345,22 +3345,38 @@ input, select, textarea {
   user-select: 'text';
 }
 
+/* Chevron toggle, drawn with CSS borders (no emoji: Firefox with GPU
+   rendering can fail to draw a rotated color emoji). The box is one
+   line of the h4 title tall, so the chevron lines up with the title. */
 details>summary span.icon {
-  width: 24px;
-  height: 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875em;
+  height: 1.875em;
   margin-left: auto;
+  color: #777;
+  transition: transform 0.3s;
 }
 
-/* Swap the glyph instead of rotating it: Firefox with GPU rendering
-   can fail to draw a rotated color emoji, leaving it invisible. */
 details>summary span.icon::before {
-  content: "\2B07\FE0F"; /* ⬇️ */
-  font-family: inherit;
-  font-weight: inherit;
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-30%) rotate(45deg);
 }
 
-details[open]>summary span.icon::before {
-  content: "\2B06\FE0F"; /* ⬆️ */
+details[open]>summary span.icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details>summary span.icon {
+    transition: none;
+  }
 }
 
 summary {
