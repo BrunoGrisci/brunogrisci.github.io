@@ -3447,6 +3447,11 @@ ul.icons.profile-icons {
 		margin-bottom: 0.75em;
 	}
 
+	#lectures {
+		margin-top: 1.5em;
+		scroll-margin-top: 4em;
+	}
+
 	#lectures ol {
 		padding-left: 2em;
 	}
