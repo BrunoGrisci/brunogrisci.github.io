@@ -3464,3 +3464,42 @@ ul.icons.profile-icons {
 			margin-bottom: 0;
 			padding-left: 2em;
 		}
+
+	/* Image that cycles through slides on hover (script at the end of education.html) */
+
+	.slides .stage {
+		display: block;
+		isolation: isolate;
+		position: relative;
+	}
+
+		.features.materials article .slides .stage img {
+			position: relative;
+		}
+
+		.features.materials article .slides .stage img + img {
+			height: 100%;
+			left: 0;
+			position: absolute;
+			top: 0;
+		}
+
+	.slides .dots {
+		display: flex;
+		gap: 6px;
+		justify-content: center;
+		margin-top: 10px;
+	}
+
+		.slides .dots i {
+			background: #949494;
+			border-radius: 3px;
+			height: 6px;
+			transition: width 0.3s, background-color 0.3s;
+			width: 6px;
+		}
+
+		.slides .dots i.on {
+			background: #4a4a4a;
+			width: 18px;
+		}
