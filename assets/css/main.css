@@ -3448,10 +3448,19 @@ ul.icons.profile-icons {
 	}
 
 	#lectures {
-		margin-top: 1.5em;
+		margin-top: 2.25em;
 		scroll-margin-top: 4em;
 	}
 
-	#lectures ol {
-		padding-left: 2em;
-	}
+		.features.materials article #lectures h4 {
+			margin-bottom: 0;
+		}
+
+		#lectures p {
+			margin: 0.75em 0;
+		}
+
+		#lectures ol {
+			margin-bottom: 0;
+			padding-left: 2em;
+		}
