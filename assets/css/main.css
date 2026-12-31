@@ -3465,9 +3465,10 @@ ul.icons.profile-icons {
 			padding-left: 2em;
 		}
 
-	/* Image that cycles through slides on hover (script at the end of education.html) */
+	/* Images with slides or a clip on hover (script at the end of education.html) */
 
-	.slides .stage {
+	.slides .stage,
+	.clip .stage {
 		display: block;
 		isolation: isolate;
 		position: relative;
@@ -3477,16 +3478,32 @@ ul.icons.profile-icons {
 			position: relative;
 		}
 
-		.features.materials article .slides .stage img + img {
+		.features.materials article .slides .stage img + img,
+		.clip .stage video {
 			height: 100%;
 			left: 0;
 			position: absolute;
 			top: 0;
 		}
 
-	.slides .dots {
+		.clip .stage video {
+			border: solid 1px #e0e0e0;
+			border-radius: 5px;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.4s;
+			width: 100%;
+		}
+
+		.clip.playing .stage video {
+			opacity: 1;
+		}
+
+	.image .dots {
+		align-items: center;
 		display: flex;
 		gap: 6px;
+		height: 6px;
 		justify-content: center;
 		margin-top: 10px;
 	}
@@ -3502,4 +3519,30 @@ ul.icons.profile-icons {
 		.slides .dots i.on {
 			background: #4a4a4a;
 			width: 18px;
+		}
+
+		.clip .dots b {
+			border: solid transparent;
+			border-left-color: #949494;
+			border-width: 5px 0 5px 8px;
+			transition: border-color 0.3s;
+		}
+
+		.clip.playing .dots b {
+			border-left-color: #4a4a4a;
+		}
+
+		.clip .dots i {
+			background: #949494;
+			border-radius: 2px;
+			height: 4px;
+			overflow: hidden;
+			width: 36px;
+		}
+
+		.clip .dots u {
+			background: #4a4a4a;
+			display: block;
+			height: 100%;
+			width: 0;
 		}
