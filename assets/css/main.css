@@ -3416,3 +3416,37 @@ ul.icons.profile-icons {
 	}
 
 }
+
+/* Teaching materials (education.html) */
+
+.features.materials article .image,
+.features.materials article .inner {
+	vertical-align: top;
+}
+
+	.features.materials article .image {
+		border-bottom: 0;
+	}
+
+	.features.materials article .image img {
+		border: solid 1px #e0e0e0;
+		height: auto;
+	}
+
+	.features.materials article h4 {
+		margin-bottom: 0.25em;
+	}
+
+		.features.materials article h4 a {
+			border-bottom: 0;
+		}
+
+	.features.materials article .meta {
+		font-size: 0.9em;
+		font-weight: 700;
+		margin-bottom: 0.75em;
+	}
+
+	#lectures ol {
+		padding-left: 2em;
+	}
